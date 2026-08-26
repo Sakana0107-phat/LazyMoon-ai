@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LazyMoon AI - Khám phá Âm nhạc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .screen { display: none; }
+        .screen.active { display: flex; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        /* CSS cho thẻ chọn (Chip) */
+        .chip { transition: all 0.2s; }
+        .chip.selected { background-color: #10B981; color: white; border-color: #10B981; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans min-h-screen flex items-center justify-center p-4">
+
+    <!-- BƯỚC 1: ĐĂNG NHẬP -->
+    <div id="step-1" class="screen active flex-col items-center w-full max-w-md bg-gray-800 p-8 rounded-3xl border border-gray-700">
+        <h2 class="text-3xl font-bold mb-2 text-green-400">🌙 LazyMoon AI</h2>
+        <p class="text-gray-400 mb-6 text-sm">Nhập tên của bạn để bắt đầu</p>
+        <input type="text" id="username" placeholder="Tên của bạn..." class="w-full p-4 rounded-xl bg-gray-700 border border-gray-600 focus:outline-none focus:border-green-400 mb-6 text-white text-center">
+        <button onclick="nextScreen('step-1', 'step-2')" class="w-full bg-green-500 hover:bg-green-400 text-gray-900 font-bold py-4 rounded-xl transition">Tiếp tục</button>
+    </div>
+
+    <!-- BƯỚC 2: CUNG HOÀNG ĐẠO -->
+    <div id="step-2" class="screen flex-col items-center w-full max-w-md bg-gray-800 p-8 rounded-3xl border border-gray-700">
+        <h2 class="text-2xl font-bold mb-6">Cung hoàng đạo của bạn?</h2>
+        <select id="zodiac" class="w-full p-4 rounded-xl bg-gray-700 border border-gray-600 focus:outline-none focus:border-green-400 text-white mb-6">
+    <option value="">-- Bỏ qua --</option>
+    <option value="aries">♈ Bạch Dương</option>
+    <option value="taurus">♉ Kim Ngưu</option>
+    <option value="gemini">♊ Song Tử</option>
+    <option value="cancer">♋ Cự Giải</option>
+    <option value="leo">♌ Sư Tử</option>
+    <option value="virgo">♍ Xử Nữ</option>
+    <option value="libra">♎ Thiên Bình</option>
+    <option value="scorpio">♏ Thiên Yết</option>
+    <option value="sagittarius">♐ Nhân Mã</option>
+    <option value="capricorn">♑ Ma Kết</option>
+    <option value="aquarius">♒ Bảo Bình</option>
+    <option value="pisces">♓ Song Ngư</option>
+</select>
+        <button onclick="nextScreen('step-2', 'step-3')" class="w-full bg-green-500 hover:bg-green-400 text-gray-900 font-bold py-4 rounded-xl transition">Tiếp tục</button>
+    </div>
+
+    <!-- BƯỚC 3: NGHỆ SĨ YÊU THÍCH -->
+    <div id="step-3" class="screen flex-col items-center w-full max-w-lg bg-gray-800 p-8 rounded-3xl border border-gray-700">
+        <h2 class="text-2xl font-bold mb-2">Nghệ sĩ bạn yêu thích?</h2>
+        <p class="text-gray-400 mb-6 text-sm">Chọn 1 hoặc nhiều nghệ sĩ</p>
+        
+        <!-- Danh sách nghệ sĩ gợi ý -->
+        <div class="flex flex-wrap gap-3 justify-center mb-6" id="artist-list">
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Justin Bieber</button>
+             <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Ed Sheeran</button>
+              <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Black Pink</button>
+               <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">BTS</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Jack - J97</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Quang Hùng MasterD</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">W/n</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Trịnh Công Sơn</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Sơn Tùng M-TP</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Đen Vâu</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Vũ.</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Hieuthuhai</button>
+        </div>
+        
+        <input type="text" id="custom-artist" placeholder="Hoặc nhập tên nghệ sĩ khác..." class="w-full p-4 rounded-xl bg-gray-700 border border-gray-600 focus:outline-none mb-6">
+        <button onclick="nextScreen('step-3', 'step-4')" class="w-full bg-green-500 hover:bg-green-400 text-gray-900 font-bold py-4 rounded-xl transition">Tiếp tục</button>
+    </div>
+
+    <!-- BƯỚC 4: THỂ LOẠI NHẠC -->
+    <div id="step-4" class="screen flex-col items-center w-full max-w-lg bg-gray-800 p-8 rounded-3xl border border-gray-700">
+        <h2 class="text-2xl font-bold mb-2">Thể loại bạn hay nghe?</h2>
+        <p class="text-gray-400 mb-6 text-sm">Hệ thống sẽ gợi ý chuẩn xác hơn</p>
+        
+        <div class="flex flex-wrap gap-3 justify-center mb-6" id="genre-list">
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">V-Pop</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Indie Việt</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Nhạc Trịnh</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Lofi Chill</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Acoustic</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Rap / Hiphop</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">US/UK</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">Ballad</button>
+            <button class="chip px-4 py-2 rounded-full border border-gray-600 text-gray-300 hover:border-gray-400" onclick="toggleChip(this)">K Pop</button>
+        </div>
+        
+        <button onclick="finishOnboarding()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-blue-500/30">Hoàn tất & Vào Trang Chính</button>
+    </div>
+
+    <!-- BƯỚC 5: DASHBOARD -->
+    <div id="dashboard" class="screen flex-col items-center w-full max-w-lg bg-gray-800 p-8 rounded-3xl border border-gray-700">
+        <h2 class="text-3xl font-bold mb-2 text-white">Chào <span id="display-name" class="text-green-400">bạn</span>!</h2>
+        <p class="text-gray-400 mb-6 text-center text-sm">Hôm nay bạn muốn nghe gì?</p>
+        
+        <textarea id="mood-input" rows="4" placeholder="VD: Tôi đang mệt mỏi và cần một bản nhạc không lời để thư giãn..." class="w-full p-4 rounded-xl bg-gray-700 border border-gray-600 focus:outline-none focus:border-green-400 text-white mb-6 resize-none"></textarea>
+        <!-- Nơi hiển thị khung nhạc Spotify -->
+        <div id="spotify-player-container" class="w-full mt-6 transition-all duration-500"></div>
+       <div id="ai-creation-container" class="hidden mt-6 p-5 bg-gray-800 rounded-xl border border-pink-500/50 shadow-[0_0_15px_rgba(219,39,119,0.2)]">
+    <div class="flex items-center justify-between mb-2">
+        <h3 class="text-2xl font-bold text-pink-400" id="ai-song-title">Tên bài hát</h3>
+        <span class="bg-pink-900 text-pink-200 text-xs px-2 py-1 rounded-full border border-pink-500">Original</span>
+    </div>
+    
+    <p class="text-sm text-gray-400 mb-4 font-mono" id="ai-song-genre">Vibe: ...</p>
+    
+    <div class="bg-gray-900 p-4 rounded-lg mb-4 max-h-64 overflow-y-auto text-sm text-gray-200 whitespace-pre-line border border-gray-700 font-serif leading-relaxed" id="ai-song-lyrics">
+        (Lời bài hát)
+    </div>
+
+    <div class="bg-gray-900/50 p-3 rounded border border-gray-600 mb-4">
+        <label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Kịch bản nạp cho Suno AI (Style of Music):</label>
+        <div class="flex gap-2 mt-2">
+            <input type="text" id="suno-prompt-input" readonly class="w-full bg-black text-green-400 p-2 rounded border border-gray-700 text-sm font-mono focus:outline-none" value="">
+            <button onclick="copySunoPrompt()" class="bg-pink-600 hover:bg-pink-500 px-4 py-2 rounded text-sm font-bold text-white transition-colors shadow-lg whitespace-nowrap">
+                📋 Copy
+            </button>
+        </div>
+    </div>
+
+    <div class="pt-3 border-t border-gray-700 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+            <button onclick="downloadLyrics()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2 px-3 rounded-lg transition-colors flex items-center gap-1">
+                💾 Tải lời (.txt)
+            </button>
+            <button onclick="toggleHistoryModal()" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold py-2 px-3 rounded-lg transition-colors flex items-center gap-1">
+                📜 Lịch sử
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-gray-400">
+            <span>Đánh giá AI:</span>
+            <button onclick="rateSong('up')" class="hover:bg-gray-700 p-1.5 rounded transition-colors" title="Thích tác phẩm này">👍</button>
+            <button onclick="rateSong('down')" class="hover:bg-gray-700 p-1.5 rounded transition-colors" title="Chưa hài lòng">👎</button>
+        </div>
+    </div>
+</div>
+
+<div id="history-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 max-w-lg w-full max-h-[80vh] flex flex-col">
+        <div class="flex justify-between items-center mb-4">
+            <h4 class="text-xl font-bold text-pink-400">📜 Lịch sử tác phẩm</h4>
+            <button onclick="toggleHistoryModal()" class="text-gray-400 hover:text-white text-xl font-bold">&times;</button>
+        </div>
+        <div id="history-list" class="overflow-y-auto space-y-3 pr-2 flex-1 text-sm">
+            </div>
+        <button onclick="clearHistory()" class="mt-4 w-full bg-red-900/50 hover:bg-red-800 border border-red-600 text-red-200 text-xs py-2 rounded-lg transition-colors">
+            🗑️ Xóa lịch sử
+        </button>
+    </div>
+</div>
+        <div class="flex flex-col gap-4 w-full">
+            <button onclick="findExistingMusic()" class="w-full bg-gray-700 hover:bg-gray-600 font-bold py-4 rounded-xl transition flex justify-center items-center gap-2">🔍 Tìm nhạc có sẵn</button>
+            <button onclick="generatePrompt()"  class="w-full bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-500 hover:to-pink-400 font-bold py-4 rounded-xl transition shadow-lg flex justify-center items-center gap-2">✨ Sáng tác bằng AI</button>
+            <!-- Nút quay lại (Mới thêm) -->
+<button onclick="goBack()" class="w-full mt-4 bg-transparent border border-gray-500 text-gray-400 hover:text-white hover:border-white py-2 rounded-lg transition-colors">
+    ⬅️ Quay lại chọn sở thích
+</button>
+        </div>
+        
+    </div>
+
+    <script>
+        // Mảng lưu trữ dữ liệu người dùng chọn
+        let userPreferences = {
+            name: '',
+            zodiac: '',
+            artists: [],
+            genres: []
+        };
+
+        // Hàm chuyển màn hình cơ bản
+        function nextScreen(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+
+        // Hàm xử lý hiệu ứng chọn (đổi màu) cho các nút nghệ sĩ/thể loại
+        function toggleChip(element) {
+            element.classList.toggle('selected');
+        }
+
+        // Hàm thu thập dữ liệu và chuyển vào màn hình chính
+        function finishOnboarding() {
+            // Lấy tên và hiển thị
+            userPreferences.name = document.getElementById('username').value || 'bạn';
+            document.getElementById('display-name').textContent = userPreferences.name;
+            
+            // Lấy cung hoàng đạo
+            userPreferences.zodiac = document.getElementById('zodiac').value;
+
+            // Thu thập các nghệ sĩ được chọn
+            document.querySelectorAll('#artist-list .selected').forEach(chip => {
+                userPreferences.artists.push(chip.innerText);
+            });
+            let customArtist = document.getElementById('custom-artist').value;
+            if (customArtist) userPreferences.artists.push(customArtist);
+
+            // Thu thập các thể loại được chọn
+            document.querySelectorAll('#genre-list .selected').forEach(chip => {
+                userPreferences.genres.push(chip.innerText);
+            });
+
+            // Chuyển sang màn hình chính
+            nextScreen('step-4', 'dashboard');
+        }
+
+        // Thêm từ khóa "async" để hàm có thể chờ AI xử lý
+async function generatePrompt() {
+    const mood = document.getElementById('mood-input').value;
+    if (!mood) {
+        alert("Bạn chưa nhập tâm trạng kìa!");
+        return;
+    }
+
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '✨ Đang sáng tác siêu phẩm...';
+
+    const geminiKey = 'AQ.Ab8RN6K0Va0_taCQi6S0_u_Z7HuMYdMib_kmUFAuLMXW5_QEMg';
+
+    try {
+        // CÂU LỆNH NHẬP VAI NHẠC SĨ
+        const systemPrompt = `Bạn là một nhạc sĩ kiêm nhà sản xuất âm nhạc thiên tài. Khách hàng đang có tâm trạng: "${mood}".
+        Hãy sáng tác một bài hát tiếng Việt hoàn toàn mới để đồng điệu với cảm xúc này.
+        
+        BẮT BUỘC TRẢ VỀ ĐỊNH DẠNG JSON NHƯ SAU (chỉ trả về JSON, không giải thích gì thêm):
+        {
+            "title": "Tên bài hát thật nghệ thuật và bắt tai",
+            "genre": "Thể loại nhạc bằng tiếng Anh (VD: Acoustic Indie Pop, Melancholic Piano, Lo-fi chill)",
+            "lyrics": "Lời bài hát (Ít nhất 2 đoạn Verse và 1 đoạn Chorus. Phân chia rõ ràng bằng các tag [Verse 1], [Chorus])",
+            "suno_prompt": "Một chuỗi các từ khóa tiếng Anh miêu tả nhạc cụ và cảm xúc để nạp vào Suno AI (Dưới 120 ký tự). VD: slow acoustic pop, emotional male vocal, melancholic guitar"
+        }`;
+
+        // Gọi API và ÉP Gemini phải trả về dữ liệu kiểu JSON
+        const geminiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${geminiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                contents: [{ parts: [{ text: systemPrompt }] }],
+                generationConfig: { responseMimeType: "application/json" } // Chìa khóa vàng để lấy JSON chuẩn
+            })
+        });
+        
+        const geminiData = await geminiRes.json();
+        if (!geminiData.candidates) throw new Error("Gemini đang bận, không thể sáng tác lúc này.");
+        
+        // 1. Giải mã JSON từ AI
+        const resultText = geminiData.candidates[0].content.parts[0].text;
+        const songData = JSON.parse(resultText);
+
+        // 2. Bơm dữ liệu vào Giao diện
+        document.getElementById('ai-song-title').innerText = songData.title;
+        document.getElementById('ai-song-genre').innerText = "Vibe: " + songData.genre;
+        document.getElementById('ai-song-lyrics').innerText = songData.lyrics;
+        document.getElementById('suno-prompt-input').value = songData.suno_prompt;
+        saveToHistory({
+            title: songData.title,
+            genre: "Vibe: " + songData.genre,
+            lyrics: songData.lyrics,
+            suno_prompt: songData.suno_prompt
+        });
+
+        // 3. Hiện sân khấu AI lên, giấu khung Spotify đi (nếu đang mở)
+        document.getElementById('ai-creation-container').classList.remove('hidden');
+        const spotifyPlayer = document.getElementById('spotify-player-container');
+        if(spotifyPlayer) spotifyPlayer.classList.add('hidden');
+
+    } catch (error) {
+        console.error("Lỗi sáng tác:", error);
+        alert("Có lỗi xảy ra: " + error.message);
+    } finally {
+        btn.innerHTML = originalText;
+    }
+}
+
+// Hàm hỗ trợ nút Copy
+function copySunoPrompt() {
+    const promptInput = document.getElementById('suno-prompt-input');
+    promptInput.select();
+    document.execCommand('copy');
+    alert("✨ Đã copy kịch bản nhạc! Sẵn sàng mang sang Suno AI.");
+}
+async function findExistingMusic() {
+    const mood = document.getElementById('mood-input').value;
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '⏳ LazyMoon đang chọn lọc nhạc...';
+
+    // DÁN LẠI 3 MÃ BÍ MẬT CỦA BẠN VÀO ĐÂY NHÉ
+    const geminiKey = 'AQ.Ab8RN6K0Va0_taCQi6S0_u_Z7HuMYdMib_kmUFAuLMXW5_QEMg';
+    const spotifyClientId = '8384860af3ae4f649a48841b735f83ff';
+    const spotifyClientSecret = 'cab3f2004cc542afbc903134eea02e4e';
+
+    try {
+        // --- BƯỚC 1: HỎI GEMINI TÊN BÀI HÁT ---
+        // --- BƯỚC 1: HỎI GEMINI TÊN BÀI HÁT (Prompt Tâm lý học & Nhập vai) ---
+        const systemPrompt = `Hãy hóa thân thành chính một người đang có tâm trạng: "${mood}". Bạn đang ngồi một mình, muốn thử nghe một giai điệu mới mẻ, mang tính ngẫu nhiên và không biết phải nghe gì trên Spotify để đồng điệu với cảm xúc này.
+        Dựa trên gu âm nhạc nền tảng (Cung ${userPreferences.zodiac}, hay nghe ${userPreferences.artists.join(', ')}, thể loại ${userPreferences.genres.join(', ')}), hãy lục lọi trong trí nhớ và đề xuất TÊN CỦA MỘT BÀI HÁT DUY NHẤT có thật trên Spotify có thể chạm đúng vào mạch cảm xúc "${mood}" đó.
+        CHỈ trả về kết quả theo định dạng: Tên bài hát Tên ca sĩ (Tuyệt đối không dùng dấu gạch ngang, không ngoặc kép, không giải thích). Ví dụ: Di Ve Nha Den Vau, không đề xuất bài hát đã được đề xuất trước đấy 
+        `;
+        const geminiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${geminiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt }] }] })
+        });
+        
+        const geminiText = await geminiRes.text();
+        let geminiData;
+        try { geminiData = JSON.parse(geminiText); } 
+        catch (e) { throw new Error("Mạng chặn Gemini: " + geminiText.substring(0, 50)); }
+
+        if (!geminiData.candidates || geminiData.candidates.length === 0) throw new Error("Gemini không phản hồi.");
+        const songSuggestion = geminiData.candidates[0].content.parts[0].text.trim();
+        console.log("AI Gợi ý gốc:", songSuggestion);
+
+        // Làm sạch dữ liệu
+        const cleanSearchQuery = songSuggestion.replace(/[-"']/g, ' ').trim();
+        console.log("Đã làm sạch để tìm kiếm:", cleanSearchQuery);
+
+        // --- BƯỚC 2: LẤY TOKEN CỦA SPOTIFY ---
+        const tokenRes = await fetch('https://accounts.spotify.com/api/token', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Authorization': 'Basic ' + btoa(spotifyClientId + ':' + spotifyClientSecret)
+            },
+            body: 'grant_type=client_credentials'
+        });
+        
+        const tokenText = await tokenRes.text();
+        let tokenData;
+        try { tokenData = JSON.parse(tokenText); } 
+        catch (e) { throw new Error("Mạng chặn Spotify: " + tokenText.substring(0, 50)); }
+        
+        if (!tokenData.access_token) {
+            console.error("Lỗi cấp quyền Spotify:", tokenData);
+            throw new Error("Sai Client ID hoặc Client Secret của Spotify! Hãy kiểm tra lại.");
+        }
+        
+        const spotifyToken = tokenData.access_token;
+
+        // --- BƯỚC 3: TÌM BÀI HÁT TRÊN SPOTIFY ---
+        const searchRes = await fetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(cleanSearchQuery)}&type=track&limit=1`, {
+            headers: { 'Authorization': 'Bearer ' + spotifyToken }
+        });
+        
+        const searchText = await searchRes.text();
+        let searchData;
+        try { searchData = JSON.parse(searchText); } 
+        catch (e) { throw new Error("Lỗi khi tìm bài hát: " + searchText.substring(0, 50)); }
+
+        if (searchData.error) {
+            console.error("Spotify báo lỗi:", searchData.error);
+            throw new Error("Spotify từ chối tìm kiếm: " + searchData.error.message);
+        }
+
+        if (!searchData.tracks || searchData.tracks.items.length === 0) {
+            alert(`LazyMoon đề xuất bài "${songSuggestion}" nhưng kho nhạc không có. Hãy thử lại!`);
+            return;
+        }
+
+        const trackId = searchData.tracks.items[0].id;
+
+        // ---// --- BƯỚC 4: HIỂN THỊ MÁY PHÁT NHẠC & NÚT THỬ LẠI ---
+        const playerDiv = document.getElementById('spotify-player-container');
+        
+        // Nhúng Iframe Spotify kèm theo một nút bấm ở ngay bên dưới
+        playerDiv.innerHTML = `
+            <iframe src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: 12px;"></iframe>
+            
+            <button onclick="findExistingMusic()" class="w-full mt-3 bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-4 rounded-lg transition-colors shadow-lg">
+                🎲 Đề xuất bài khác
+            </button>
+        `;
+        
+        playerDiv.classList.remove('hidden');
+    // ĐÂY LÀ PHẦN BẠN ĐÃ BỊ THIẾU LÚC NÃY NÈ:
+    } catch (error) {
+        console.error("Lỗi chi tiết:", error);
+        alert("Báo cáo lỗi: " + error.message);
+    } finally {
+        btn.innerHTML = originalText;
+    }
+}
+// ==================== TÍNH NĂNG 1: XUẤT FILE (.TXT) ====================
+function downloadLyrics() {
+    const title = document.getElementById('ai-song-title').innerText;
+    const genre = document.getElementById('ai-song-genre').innerText;
+    const lyrics = document.getElementById('ai-song-lyrics').innerText;
+    const sunoPrompt = document.getElementById('suno-prompt-input').value;
+
+    const fileContent = `========================================\n` +
+                        `TÊN BÀI HÁT: ${title}\n` +
+                        `${genre}\n` +
+                        `========================================\n\n` +
+                        `[LỜI BÀI HÁT]\n${lyrics}\n\n` +
+                        `----------------------------------------\n` +
+                        `[KỊCH BẢN NẠP SUNO AI]\n${sunoPrompt}\n` +
+                        `----------------------------------------\n` +
+                        `Sáng tác bởi ứng dụng LazyMoon AI`;
+
+    const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${title.replace(/[/\\?%*:|"<>]/g, '')}_LazyMoon.txt`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
+
+// ==================== TÍNH NĂNG 2: MÔ PHỎNG RLHF ====================
+function rateSong(type) {
+    if (type === 'up') {
+        alert("❤️ Cảm ơn đánh giá tích cực! Dữ liệu phản hồi đã được ghi nhận để huấn luyện AI.");
+    } else {
+        alert("🤝 Cảm ơn đóng góp của bạn! Hệ thống sẽ ghi nhận để tinh chỉnh giai điệu mượt mà hơn.");
+    }
+}
+
+// ==================== TÍNH NĂNG 3: QUẢN LÝ LỊCH SỬ (LOCAL STORAGE) ====================
+function saveToHistory(songData) {
+    let history = JSON.parse(localStorage.getItem('lazymoon_history') || '[]');
+    // Đưa bài mới nhất lên đầu mảng
+    history.unshift({
+        ...songData,
+        timestamp: new Date().toLocaleString('vi-VN')
+    });
+    // Giữ tối đa 15 bài trong lịch sử
+    if (history.length > 15) history = history.slice(0, 15);
+    localStorage.setItem('lazymoon_history', JSON.stringify(history));
+}
+
+function toggleHistoryModal() {
+    const modal = document.getElementById('history-modal');
+    modal.classList.toggle('hidden');
+    
+    if (!modal.classList.contains('hidden')) {
+        renderHistoryList();
+    }
+}
+
+function renderHistoryList() {
+    const historyList = document.getElementById('history-list');
+    const history = JSON.parse(localStorage.getItem('lazymoon_history') || '[]');
+
+    if (history.length === 0) {
+        historyList.innerHTML = '<p class="text-gray-500 italic text-center py-4">Chưa có bài hát nào được lưu.</p>';
+        return;
+    }
+
+    historyList.innerHTML = history.map((item, index) => `
+        <div class="bg-gray-900 p-3 rounded-lg border border-gray-700">
+            <div class="flex justify-between items-start mb-1">
+                <h5 class="font-bold text-pink-300">${item.title}</h5>
+                <span class="text-[10px] text-gray-500">${item.timestamp}</span>
+            </div>
+            <p class="text-xs text-gray-400 mb-2">${item.genre}</p>
+            <button onclick='loadHistoryItem(${index})' class="text-xs bg-gray-800 hover:bg-gray-700 text-pink-400 py-1 px-2 rounded border border-gray-600 transition-colors">
+                👁️ Xem lại bài này
+            </button>
+        </div>
+    `).join('');
+}
+
+function loadHistoryItem(index) {
+    const history = JSON.parse(localStorage.getItem('lazymoon_history') || '[]');
+    const song = history[index];
+    if (!song) return;
+
+    document.getElementById('ai-song-title').innerText = song.title;
+    document.getElementById('ai-song-genre').innerText = song.genre;
+    document.getElementById('ai-song-lyrics').innerText = song.lyrics;
+    document.getElementById('suno-prompt-input').value = song.suno_prompt;
+
+    document.getElementById('ai-creation-container').classList.remove('hidden');
+    toggleHistoryModal();
+}
+
+function clearHistory() {
+    if (confirm("Bạn có chắc chắn muốn xóa toàn bộ lịch sử sáng tác?")) {
+        localStorage.removeItem('lazymoon_history');
+        renderHistoryList();
+    }
+}
+function goBack() {
+    // 1. Ẩn màn hình Dashboard hiện tại
+    const dashboard = document.getElementById('dashboard'); 
+    if (dashboard) {
+        dashboard.classList.add('hidden');
+        dashboard.classList.remove('active');
+    }
+
+    // 2. Ẩn và tắt tiếng khung nhạc Spotify (nếu đang mở)
+    const spotifyPlayer = document.getElementById('spotify-player-container');
+    if (spotifyPlayer) {
+        spotifyPlayer.classList.add('hidden');
+        spotifyPlayer.innerHTML = ''; // Xóa iframe để nhạc ngừng phát
+    }
+
+    // 3. Ẩn sân khấu sáng tác AI (nếu đang mở)
+    const aiContainer = document.getElementById('ai-creation-container');
+    if (aiContainer) {
+        aiContainer.classList.add('hidden');
+    }
+
+    // 4. Xóa trắng ô nhập tâm trạng để người dùng dễ nhập mới
+    const moodInput = document.getElementById('mood-input');
+    if (moodInput) {
+        moodInput.value = '';
+    }
+
+    // 5. Hiện và kích hoạt lại Màn hình 1
+    const screen1 = document.getElementById('step-1');
+    if (screen1) {
+        screen1.classList.remove('hidden'); 
+        screen1.classList.add('active'); 
+    }
+}
+    </script>
+</body>
+</html>
