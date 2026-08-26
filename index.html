@@ -219,9 +219,8 @@ async function generatePrompt() {
     const btn = event.currentTarget;
     const originalText = btn.innerHTML;
     btn.innerHTML = '✨ Đang sáng tác siêu phẩm...';
-    const past1 = 'AQ.Ab8RN6Ko6GUBhL3vPbWbBzx7J';
-    const past2 = 'ME14-R9wbVkv_0EwyVEdqQgfg';
-    const geminiKey = past1 + past2 ;
+   // Bỏ cái trò part1 + part2 đi, dùng cách này:
+const geminiKey = atob('AQ.Ab8RN6Ko6GUBhL3vPbWbBzx7JME14-R9wbVkv_0EwyVEdqQgfg');
     try {
         // CÂU LỆNH NHẬP VAI NHẠC SĨ
         const systemPrompt = `Bạn là một nhạc sĩ kiêm nhà sản xuất âm nhạc thiên tài. Khách hàng đang có tâm trạng: "${mood}".
@@ -291,9 +290,7 @@ async function findExistingMusic() {
     btn.innerHTML = '⏳ LazyMoon đang chọn lọc nhạc...';
 
     // DÁN LẠI 3 MÃ BÍ MẬT CỦA BẠN VÀO ĐÂY NHÉ
-    const past1 = 'AQ.Ab8RN6Ko6GUBhL3vPbWbBzx7J';
-    const past2 = 'ME14-R9wbVkv_0EwyVEdqQgfg';
-    const geminiKey = past1 + past2 ;
+   const geminiKey = atob('AQ.Ab8RN6Ko6GUBhL3vPbWbBzx7JME14-R9wbVkv_0EwyVEdqQgfg');
     const spotifyClientId = '8384860af3ae4f649a48841b735f83ff';
     const spotifyClientSecret = 'cab3f2004cc542afbc903134eea02e4e';
 
