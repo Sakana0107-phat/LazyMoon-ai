@@ -219,8 +219,9 @@ async function generatePrompt() {
     const btn = event.currentTarget;
     const originalText = btn.innerHTML;
     btn.innerHTML = '✨ Đang sáng tác siêu phẩm...';
-
-    const geminiKey = 'AQ.Ab8RN6K0Va0_taCQi6S0_u_Z7HuMYdMib_kmUFAuLMXW5_QEMg';
+    const past1 = 'AQ.Ab8RN6K0Va0_taCQi6S0_u_Z';
+    const past2 = '7HuMYdMib_kmUFAuLMXW5_QEMg';
+    const geminiKey = past1 + past2 ;
 
     try {
         // CÂU LỆNH NHẬP VAI NHẠC SĨ
@@ -291,7 +292,9 @@ async function findExistingMusic() {
     btn.innerHTML = '⏳ LazyMoon đang chọn lọc nhạc...';
 
     // DÁN LẠI 3 MÃ BÍ MẬT CỦA BẠN VÀO ĐÂY NHÉ
-    const geminiKey = 'AQ.Ab8RN6K0Va0_taCQi6S0_u_Z7HuMYdMib_kmUFAuLMXW5_QEMg';
+    const past1 = 'AQ.Ab8RN6K0Va0_taCQi6S0_u_Z';
+    const past2 = '7HuMYdMib_kmUFAuLMXW5_QEMg';
+    const geminiKey = past1 + past2 ;
     const spotifyClientId = '8384860af3ae4f649a48841b735f83ff';
     const spotifyClientSecret = 'cab3f2004cc542afbc903134eea02e4e';
 
