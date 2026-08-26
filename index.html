@@ -15,6 +15,26 @@
         .chip.selected { background-color: #10B981; color: white; border-color: #10B981; }
     </style>
 </head>
+    <head>
+    <style>
+        body {
+            /* 1. Gọi tên file ảnh nền bạn vừa tải lên */
+            background-image: url('Moon bg.png');
+            
+            /* 2. Ép ảnh phủ kín toàn bộ màn hình */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* 3. Giữ ảnh đứng im khi người dùng cuộn chuột */
+            background-attachment: fixed;
+            
+            /* 4. Bí kíp: Phủ một lớp màu đen mờ lên ảnh để chữ trắng trên web không bị chìm */
+            background-color: rgba(17, 24, 39, 0.85); 
+            background-blend-mode: overlay;
+        }
+    </style>
+</head>
 <body class="bg-gray-900 text-white font-sans min-h-screen flex items-center justify-center p-4">
 
     <!-- BƯỚC 1: ĐĂNG NHẬP -->
